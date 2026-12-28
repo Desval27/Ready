@@ -15,6 +15,8 @@ xml = f'''<?xml version="1.0" encoding="utf-8"?>
   <Identity Language="en-US" Id="{manifest['name']}" Version="{version}" Publisher="{manifest['publisher']}"/>
   <DisplayName>{escape(manifest['displayName'])}</DisplayName>
   <Description xml:space="preserve">{escape(manifest['description'])}</Description>
+  <Icon>extension/{escape(manifest['icon'])}</Icon>
+  <License>extension/LICENSE</License>
   <Tags>commodore,c64,basic,vice</Tags><Categories>Programming Languages,Other</Categories>
   <Properties>
    <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{manifest['engines']['vscode']}"/>
@@ -27,6 +29,8 @@ xml = f'''<?xml version="1.0" encoding="utf-8"?>
  <Assets>
   <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
   <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+  <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/{escape(manifest['icon'])}" Addressable="true"/>
+  <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true"/>
  </Assets>
 </PackageManifest>'''
 content_types = '''<?xml version="1.0" encoding="utf-8"?>
@@ -35,9 +39,12 @@ content_types = '''<?xml version="1.0" encoding="utf-8"?>
  <Default Extension="js" ContentType="application/javascript"/>
  <Default Extension="md" ContentType="text/markdown"/>
  <Default Extension="bas" ContentType="text/plain"/>
+ <Default Extension="png" ContentType="image/png"/>
  <Default Extension="vsixmanifest" ContentType="text/xml"/>
+ <Override PartName="/extension/LICENSE" ContentType="text/plain"/>
 </Types>'''
-files = [ROOT / name for name in ['package.json', 'language-configuration.json', 'README.md', 'CHANGELOG.md']]
+files = [ROOT / name for name in ['package.json', 'language-configuration.json', 'README.md', 'CHANGELOG.md', 'LICENSE']]
+files.append(ROOT / manifest['icon'])
 for folder in ['src', 'syntaxes', 'snippets', 'examples']:
     files.extend(p for p in (ROOT / folder).rglob('*') if p.is_file() and '.ready' not in p.parts)
 with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED) as archive:

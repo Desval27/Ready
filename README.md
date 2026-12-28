@@ -174,4 +174,4 @@ Validated on this Linux workspace with VICE 3.10: all 17 unit/integration/runtim
 | `src/toolchain.js` | External tools, build artifacts, emulator launch, disk export |
 | `src/extension.js` | VS Code commands, diagnostics, navigation, status, process lifecycle |
 
-The package is private and unlicensed pending your choice of a project license and publisher identity. The `.vsix` builder includes only extension sources, documentation, and examples; it excludes workspace internals and generated artifacts.
+The extension's publisher ID is `TheHouseOfGalahad`, and its full extension ID is `TheHouseOfGalahad.ready-cbm`. Ready is licensed under the [MIT License](LICENSE). The `.vsix` builder includes extension sources, documentation, examples, the icon, and the license; it excludes workspace internals and generated artifacts.

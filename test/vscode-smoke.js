@@ -11,7 +11,7 @@ async function run() {
   const resultPath = process.env.READY_SMOKE_RESULT || path.join(os.tmpdir(), 'ready-vscode-smoke-result.json');
   const checks = [];
   try {
-    const extension = vscode.extensions.getExtension('ready-local.ready-cbm');
+    const extension = vscode.extensions.getExtension('TheHouseOfGalahad.ready-cbm');
     assert.ok(extension, 'extension must be discovered');
     await extension.activate();
     checks.push('extension activation');
