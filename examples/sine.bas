@@ -1,0 +1,4 @@
+10 FOR T = 0 TO 20 STEP 0.25
+20 A = INT(20 + 18 * SIN(T))
+30 PRINT TAB(A); "*"
+40 NEXT T
