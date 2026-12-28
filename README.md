@@ -13,7 +13,9 @@ A VS Code extension for writing, checking, building, and running Commodore BASIC
 
 Use **Ctrl+Alt+R** to run and **Ctrl+Alt+B** to build (**Cmd+Alt+R/B** on macOS). These shortcuts apply only to Commodore BASIC editors. Click the status bar to select a machine or source mode. **Ready: Stop VICE** stops emulator processes launched by this extension.
 
-Alternatively, install the included `ready-cbm-0.1.0.vsix` with **Extensions → … → Install from VSIX**. Reload VS Code if prompted. The VSIX is a local development package and is not published to the Marketplace.
+Alternatively, install the included `thog-ready-cbm-0.1.0.vsix` with **Extensions → … → Install from VSIX**. Reload VS Code if prompted. 
+
+Alternatively, alternatively the extension is published in the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=TheHouseofGalahad.thog-ready-cbm) for easy installation.
 
 ### Requirements
 
