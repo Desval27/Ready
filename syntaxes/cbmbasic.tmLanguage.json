@@ -1,0 +1,16 @@
+{
+  "name": "Commodore BASIC",
+  "scopeName": "source.cbmbasic",
+  "patterns": [
+    { "name": "entity.name.label.cbmbasic", "match": "^\\s*[0-9]+" },
+    { "name": "entity.name.label.cbmbasic", "match": "@[A-Za-z_][A-Za-z0-9_]*:?" },
+    { "name": "comment.line.rem.cbmbasic", "begin": "(?i)\\bREM", "end": "$" },
+    { "name": "string.quoted.double.cbmbasic", "begin": "\"", "end": "\"|$", "patterns": [{ "name": "constant.character.escape.cbmbasic", "match": "\\{[^}]+\\}" }] },
+    { "begin": "(?i)\\bDATA", "beginCaptures": { "0": { "name": "keyword.control.cbmbasic" } }, "end": ":|$", "patterns": [{ "name": "string.quoted.double.cbmbasic", "begin": "\"", "end": "\"|$" }, { "name": "constant.numeric.cbmbasic", "match": "[+-]?[0-9]+(?:\\.[0-9]+)?" }] },
+    { "name": "keyword.control.cbmbasic", "match": "(?i)\\b(?:END|FOR|NEXT|INPUT#?|DIM|READ|LET|GO\\s*TO|GOSUB|RUN|IF|RESTORE|RETURN|STOP|ON|WAIT|LOAD|SAVE|VERIFY|DEF|POKE|PRINT#?|CONT|LIST|CLR|CMD|SYS|OPEN|CLOSE|GET#?|NEW|TAB|TO|FN|SPC|THEN|NOT|STEP|AND|OR|DO|LOOP|WHILE|UNTIL|ELSE|BEGIN|BEND|DLOAD|DSAVE|DIRECTORY|DOPEN|DCLOSE|HEADER|SCRATCH|RENAME|COPY|COLLECT|BACKUP|APPEND|RECORD|CONCAT|DS|DVERIFY|DCLEAR|CHAR|COLOR|DRAW|BOX|CIRCLE|GRAPHIC|PAINT|LOCATE|SCALE|SOUND|VOL|TRAP|RESUME|DELETE|AUTO|RENUMBER|MONITOR|BANK|BOOT|BLOAD|BSAVE|FAST|SLOW|SPRITE|MOVSPR|PLAY|TEMPO|FILTER|ENVELOPE|SLEEP|EXIT|GETKEY)\\b|\\?" },
+    { "name": "support.function.cbmbasic", "match": "(?i)\\b(?:SGN|INT|ABS|USR|FRE|POS|SQR|RND|LOG|EXP|COS|SIN|TAN|ATN|PEEK|LEN|STR\\$|VAL|ASC|CHR\\$|LEFT\\$|RIGHT\\$|MID\\$|RGR|RCLR|JOY|DEC|HEX\\$|INSTR|ERR\\$)" },
+    { "name": "constant.numeric.cbmbasic", "match": "\\b[0-9]+(?:\\.[0-9]*)?(?:[eE][+-]?[0-9]+)?" },
+    { "name": "keyword.operator.cbmbasic", "match": "[+*/^=<>-]" },
+    { "name": "variable.other.cbmbasic", "match": "[A-Za-z][A-Za-z0-9]*[$%]?" }
+  ]
+}

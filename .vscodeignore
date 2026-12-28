@@ -1,0 +1,10 @@
+.git/**
+.agents/**
+.aws/**
+.codex/**
+.vscode/**
+test/**
+scripts/**
+**/.ready/**
+*.vsix
+Ready.code-workspace

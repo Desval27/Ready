@@ -1,0 +1,71 @@
+{
+  "name": "ready-cbm",
+  "displayName": "Ready — Commodore BASIC",
+  "description": "Write, check, build and run Commodore BASIC with VICE.",
+  "version": "0.1.0",
+  "publisher": "ready-local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Programming Languages", "Other"],
+  "keywords": ["commodore", "c64", "basic", "vice"],
+  "main": "./src/extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onLanguage:cbmbasic"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": "limited", "description": "Editing and checks work; external tools require workspace trust.", "restrictedConfigurations": ["ready.tools", "ready.emulatorArgs", "ready.customTargets"] },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "scripts": { "test": "node --test test/*.test.js", "test:integration": "node --test test/integration.test.js", "package": "python3 scripts/package.py" },
+  "contributes": {
+    "languages": [{ "id": "cbmbasic", "aliases": ["Commodore BASIC", "CBM BASIC"], "extensions": [".bas", ".cbm"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "cbmbasic", "scopeName": "source.cbmbasic", "path": "./syntaxes/cbmbasic.tmLanguage.json" }],
+    "snippets": [{ "language": "cbmbasic", "path": "./snippets/basic.json" }],
+    "commands": [
+      { "command": "ready.build", "title": "Ready: Build PRG", "icon": "$(tools)" },
+      { "command": "ready.run", "title": "Ready: Run in VICE", "icon": "$(play)" },
+      { "command": "ready.stop", "title": "Ready: Stop VICE" },
+      { "command": "ready.check", "title": "Ready: Check BASIC" },
+      { "command": "ready.selectTarget", "title": "Ready: Select Target" },
+      { "command": "ready.selectMode", "title": "Ready: Select Classic / Unclassic Mode" },
+      { "command": "ready.renumber", "title": "Ready: Renumber / Add Line Numbers" },
+      { "command": "ready.disk", "title": "Ready: Create D64 Disk Image" },
+      { "command": "ready.importPrg", "title": "Ready: Import BASIC PRG" },
+      { "command": "ready.binaryToData", "title": "Ready: Binary / PRG to DATA" },
+      { "command": "ready.dataToBinary", "title": "Ready: DATA to Binary" },
+      { "command": "ready.dataToAssembly", "title": "Ready: DATA to Assembly Bytes" },
+      { "command": "ready.tools", "title": "Ready: Check Toolchain" }
+    ],
+    "keybindings": [
+      { "command": "ready.run", "key": "ctrl+alt+r", "mac": "cmd+alt+r", "when": "editorLangId == cbmbasic" },
+      { "command": "ready.build", "key": "ctrl+alt+b", "mac": "cmd+alt+b", "when": "editorLangId == cbmbasic" }
+    ],
+    "menus": { "editor/title": [
+      { "command": "ready.run", "when": "resourceLangId == cbmbasic", "group": "navigation" },
+      { "command": "ready.build", "when": "resourceLangId == cbmbasic", "group": "navigation" }
+    ] },
+    "configuration": {
+      "title": "Ready",
+      "properties": {
+        "ready.target": { "type": "string", "default": "c64", "description": "Built-in target (c64, c128, vic20, pet, plus4) or a custom target ID." },
+        "ready.sourceMode": { "type": "string", "enum": ["auto", "classic", "unclassic"], "default": "auto", "description": "Classic uses explicit line numbers. Unclassic generates numbers and resolves @labels. Auto detects the source style." },
+        "ready.lineStart": { "type": "integer", "default": 10, "minimum": 0, "maximum": 63999 },
+        "ready.lineStep": { "type": "integer", "default": 10, "minimum": 1, "maximum": 63999 },
+        "ready.validation": { "type": "boolean", "default": true, "description": "Show structural diagnostics while editing. This is not a complete BASIC parser." },
+        "ready.characterCase": { "type": "string", "enum": ["screen", "petcat"], "default": "screen", "description": "Screen: normalize ASCII letters to normal PETSCII capitals, including strings. Petcat: preserve case inside strings, DATA and REM using petcat's ASCII/PETSCII convention." },
+        "ready.tools.petcat": { "type": "string", "default": "petcat", "description": "petcat executable name or full path." },
+        "ready.tools.c1541": { "type": "string", "default": "c1541", "description": "c1541 executable name or full path." },
+        "ready.tools.emulator": { "type": "string", "default": "", "description": "Override the selected target's VICE executable (name or full path)." },
+        "ready.emulatorArgs": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Additional VICE arguments. Each item is one argument; no shell quoting needed." },
+        "ready.useUserViceSettings": { "type": "boolean", "default": false, "description": "Load your personal VICE settings. By default Ready uses a separate configuration for reproducible launches; on Linux it also isolates VICE's XDG config/state directories." },
+        "ready.customTargets": {
+          "type": "object", "default": {}, "description": "Additional machine/dialect profiles, keyed by target ID.",
+          "additionalProperties": { "type": "object", "required": ["name", "emulator", "basic", "loadAddress"], "properties": {
+            "name": { "type": "string" }, "emulator": { "type": "string" }, "basic": { "type": "string", "description": "petcat dialect selector, e.g. 2, 40, 70, simon." },
+            "loadAddress": { "type": "integer", "minimum": 0, "maximum": 65535 }, "args": { "type": "array", "items": { "type": "string" } }
+          } }
+        }
+      }
+    }
+  }
+}
