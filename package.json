@@ -1,6 +1,6 @@
 {
-  "name": "ready-cbm",
-  "displayName": "Ready — Commodore BASIC",
+  "name": "thog-ready-cbm",
+  "displayName": "THOG: Ready — Commodore BASIC",
   "description": "Write, check, build and run Commodore BASIC with VICE.",
   "version": "0.1.0",
   "publisher": "TheHouseOfGalahad",
@@ -17,6 +17,15 @@
     "untrustedWorkspaces": { "supported": "limited", "description": "Editing and checks work; external tools require workspace trust.", "restrictedConfigurations": ["ready.tools", "ready.emulatorArgs", "ready.customTargets"] },
     "virtualWorkspaces": { "supported": false }
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Desval27/Ready.git"
+  },
+  "homepage": "https://github.com/Desval27/Ready#readme",
+  "bugs": {
+    "url": "https://github.com/Desval27/Ready/issues"
+  },
+  "preview": true,  
   "scripts": { "test": "node --test test/*.test.js", "test:integration": "node --test test/integration.test.js", "package": "python3 scripts/package.py" },
   "contributes": {
     "languages": [{ "id": "cbmbasic", "aliases": ["Commodore BASIC", "CBM BASIC"], "extensions": [".bas", ".cbm"], "configuration": "./language-configuration.json" }],
